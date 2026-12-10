@@ -124,3 +124,27 @@ La prueba `fight_e2e` ejecuta un combate real y genera un informe JSON en `boxin
 ```
 ## Estado del proyecto
 El flujo visible actual incluye el menú principal y el Quick Fight 3D. Opciones como carrera, entrenamiento y roster aparecen como elementos deshabilitados o en desarrollo en el menú.
+
+## Entrega Calificación 4
+
+- **Integrantes:** Luis Duran, Arhon Espinoza, Vicente Cayuqueo.
+- **Versión de Godot:** 4.7 (compatible con 4.3 o superior).
+- **Qué hizo cada integrante:** ver `CREDITOS.md`.
+
+### Opciones y guardado
+- Menú principal → Opciones: sliders separados de Música y SFX. La configuración se guarda en `user://settings.cfg` y se aplica al iniciar el juego.
+- Opciones también muestra los controles del juego.
+
+### Puntaje y récord
+- El jugador suma 10 puntos por cada golpe limpio (no bloqueado) según su daño.
+- Al terminar la pelea se muestra el puntaje y el récord. El récord se guarda en `user://settings.cfg` y se conserva al cerrar el juego.
+
+### Problemas conocidos
+- Solo hay una pelea (Alonso vs Alex Volkov); no hay niveles ni oleadas adicionales en el modo rápido.
+- Los estilos de IA son variantes del mismo boxeador, no tipos de enemigo distintos.
+- La pantalla de Opciones se probó solo en el editor de Godot; falta verificarla en el ejecutable exportado.
+
+### Combo de puntaje (elemento extra)
+- Cada golpe limpio seguido del jugador sube un multiplicador: x2 a partir de 3 golpes y x3 a partir de 6.
+- El combo se corta cuando el rival conecta un golpe limpio.
+- La pantalla de resultado muestra el combo máximo de la pelea.

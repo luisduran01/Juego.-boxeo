@@ -26,6 +26,11 @@ var rise_progress=0.0
 var scorecards: Array=[]
 var total_player=0
 var total_enemy=0
+var session_points:int=0
+# Combo de puntaje: cada golpe limpio seguido del jugador sube el multiplicador
+# (máximo x3). Se corta cuando el rival conecta un golpe limpio.
+var combo_count:int=0
+var max_combo:int=0
 var banner="CORNER CLUB"
 var subtitle="BOXEO / EXHIBICIÓN"
 var result=""
@@ -226,6 +231,9 @@ func finish(winner,method: String) -> void:
 	banner=winner.boxer_name+" GANA" if winner else "EMPATE"
 	subtitle=method
 	result=banner+"\n"+method
+	# Guarda el récord en disco si el puntaje de esta pelea lo supera.
+	var record:int=SettingsStore.update_high_score(session_points)
+	result+="\nPUNTOS %d   RÉCORD %d   COMBO MÁX x%d" % [session_points, record, max_combo]
 	for boxer in [player,enemy]:
 		if boxer==winner: boxer.set_state(boxer.State.VICTORY,0,"victory")
 		elif boxer.state not in [boxer.State.KNOCKDOWN,boxer.State.KO]: boxer.set_state(boxer.State.DEFEAT,0,"defeat")
@@ -234,6 +242,14 @@ func finish(winner,method: String) -> void:
 	result_ready.emit(result)
 
 func on_hit(attacker,victim,info: Dictionary) -> void:
+	# Puntaje: 10 puntos por cada daño de golpe limpio del jugador.
+	if attacker == player and not info.blocked:
+		combo_count += 1
+		max_combo = maxi(max_combo, combo_count)
+		var multiplier := mini(1 + combo_count / 3, 3)
+		session_points += int(round(info.damage * 10.0 * multiplier))
+	elif attacker == enemy and not info.blocked:
+		combo_count = 0
 	camera.shake=minf(.075,info.damage*.004)
 	arena.excitement=minf(1,arena.excitement+info.damage*.03)
 	var kind="blocked" if info.blocked else "body" if info.zone=="body" else "hook" if "hook" in info.punch else "uppercut" if "uppercut" in info.punch else info.punch
