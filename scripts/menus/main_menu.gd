@@ -27,7 +27,7 @@ const DESCRIPTIONS = {
 
 func _ready() -> void:
 	# Solo Quick Fight queda disponible en el menú clásico.
-	for path in ["UI/MenuPanel/btn_career","UI/MenuPanel/btn_training","UI/MenuPanel/btn_roster","UI/MenuPanel/btn_options"]:
+	for path in ["UI/MenuPanel/btn_career","UI/MenuPanel/btn_training","UI/MenuPanel/btn_roster"]:
 		var button=get_node_or_null(path)
 		if button: button.hide()
 	# El menú reducido no muestra el perfil/carrera anterior.
@@ -63,7 +63,8 @@ func _ready() -> void:
 	# Deshabilitar botones no implementados temporalmente (sin causar errores)
 	# $UI/MenuPanel/btn_training.disabled = true # Habilitado para modo 2D
 	$UI/MenuPanel/btn_roster.disabled = true
-	$UI/MenuPanel/btn_options.disabled = true
+	# Opciones habilitadas: volumen de Música/SFX y controles.
+	SettingsStore.apply_volumes()
 	
 	_load_dynamic_data()
 	_play_entrance_animation()
@@ -204,8 +205,10 @@ func _on_btn_pressed(btn: Button) -> void:
 			if cm: cm.change_scene("res://assets/main.tscn")
 			elif tm: tm.change_scene("res://assets/main.tscn")
 			else: get_tree().change_scene_to_file("res://assets/main.tscn")
+		"btn_options":
+			get_tree().change_scene_to_file("res://scenes/menus/options_menu.tscn")
 		"btn_exit":
-			if cm: 
+			if cm:
 				await cm.fade_out(0.5)
 				get_tree().quit()
 			else:
